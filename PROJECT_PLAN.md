@@ -7,10 +7,11 @@ you're currently on.
 **Non-goals:** a full game wiki, droid economy stats, a build calculator, anything with a
 backend or an account. If it needs a server, it's out of scope.
 
-**Status:** v0.1 published at
-<https://kelleyblackmore.github.io/droid-tycoon-tracker/> — four paths × 27 levels, tracker,
-upgrade planner, droid catalog, stencil-badge portrait fallbacks, per-level confidence markers.
-Next up is M2 (portraits) and the M3 re-check of paths 2–4.
+**Status:** v0.2 published at
+<https://kelleyblackmore.github.io/droid-tycoon-tracker/> — tracker, upgrade planner, droid
+catalog, stencil-badge portrait fallbacks, per-level confidence markers, upgrade chip costs.
+Path 1 is verified against v1.23 and runs to rebirth 30 including the Galactic tier; paths 2–4
+are v1.17 data stopping at 27. Next up is M2 (portraits) and the M3 re-check of paths 2–4.
 
 ---
 
@@ -34,10 +35,11 @@ The point of this one is that the URL exists and your kids can open it on a tabl
 **Done when:** the site loads over HTTPS from a phone on cell data and progress survives a
 reload.
 
-*Verified on the live deploy: all four paths × 27 levels render, fonts load, a Rainbow droid
+*Verified on the live deploy: every path and level renders, fonts load, a Rainbow droid
 satisfies a Gold gate, no console errors. Verified at a 375px viewport: no horizontal scroll,
-gates stack to one column, 42px tap targets, ownership survives a reload and carries between
-the two pages. What's left is a real phone on a real cell connection.*
+gates stack to one column, six 48×42px tier pips fit in a row, the chip table scrolls inside
+its own box, and ownership survives a reload and carries between the two pages. What's left is
+a real phone on a real cell connection.*
 
 ### M2 — Portraits (the catalog, spread over a few sessions)
 
@@ -60,19 +62,23 @@ repo — it's the one thing that could get the repo a takedown rather than a shr
 
 ### M3 — Trust the data (half an evening + ongoing)
 
-Mostly done, and the picture is worse than this plan originally assumed: the wiki and
-droidtycoonguide.com were both unreachable, so only 19 of 108 levels have genuinely
-independent corroboration.
+Path 1 is now genuinely verified. Paths 2–4 are not: the wiki and droidtycoonguide.com were
+both unreachable, so 84 of 111 levels still rest on a single source — all of them on those
+three paths, and all of them a game version behind.
 
 - [x] Add a `src` field per level in `build_data.py`: `confirmed`, `single` or `disputed`
 - [x] Render non-confirmed levels with a flag in the ladder and a line on the work order.
-      `single` is deliberately quiet — it's 88 of 108 levels, and a banner on every level is a
+      `single` is deliberately quiet — it's 84 of 111 levels, and a banner on every level is a
       banner nobody reads. `disputed` gets the loud treatment
 - [x] Log disagreements in `DATA_NOTES.md` rather than silently picking a side
-- [ ] **Retry droidtycoonguide.com and the wiki.** If the progression page comes back, paths
-      2–4 can be cross-checked in one sitting and most of the ladder flips to `confirmed`.
-      Highest-value data task outstanding
-- [ ] Verify 21–27 yourself as you reach them, and flip them to `confirmed`
+- [x] Path 1 fully verified against a v1.23 chart — all 27 original levels match exactly, the
+      level-18 dispute is settled, and levels 28–30 plus the Galactic tier are added
+- [x] Flag version skew per path in the UI, so a v1.17 ladder doesn't look as solid as the
+      verified one
+- [ ] **Get a v1.23 chart for cycles 2, 3 and 4.** That single artefact would fix both problems
+      on those paths at once — the staleness and the single-sourcing — and fill in their
+      levels 28–30. Highest-value data task outstanding
+- [ ] Retry droidtycoonguide.com and the wiki as a fallback if no cycle 2–4 chart turns up
 - [ ] Screenshot the in-game requirement panel each time you clear a level — that's your
       primary source, and it's better than any of the guides
 
@@ -88,6 +94,8 @@ Ordered by value per hour, roughly.
 - [ ] **Next-path preview.** After a Super Rebirth you land on an unfamiliar ladder. A "what
       changes" diff between your current path and the next one is the thing no other guide does.
       Worth noting paths 2 and 3 are identical at levels 13–20, so that diff would be short
+- [ ] **Per-droid rarity**, so the chip cost table can be applied automatically — "Rainbow →
+      Beskar on this droid costs N chips" instead of making you find the row yourself
 - [ ] **Export / import progress** as a JSON blob you can paste — lets you move between phone
       and desktop without a backend
 - [x] **Print sheet** — `@media print` emits a checklist with completed levels dropped and the
@@ -118,7 +126,7 @@ The game patches often; the value of this site is being right after a patch.
 
 1. Read the update log on the wiki and the guide site's updates page (SOURCES.md).
 2. Edit the affected lines in `build_data.py`. One line per level:
-   `Droid TIER | Droid TIER | Droid TIER`, tiers `D G X R B`.
+   `Droid TIER | Droid TIER | Droid TIER`, tiers `D G X R B L`.
 3. `python3 build_data.py && python3 build_standalone.py`
 4. Skim the diff on `assets/js/data.js` — it should only touch levels you meant to change.
 5. Bump `UPDATED` and `GAME_VERSION` in `build_data.py`.
@@ -147,5 +155,7 @@ won't miss one.
 ## Icebox
 
 Credit-per-hour calculator · time-to-next-rebirth estimate from your income rate · Sandcrawler
-spawn-rate notes · upgrade chip cost tables · a generic "prestige ladder" template other
-tycoon communities could fork.
+spawn-rate notes · per-level XP and income multipliers · a generic "prestige ladder" template
+other tycoon communities could fork.
+
+*(Upgrade chip cost tables came out of the icebox and shipped — they're on the tracker page.)*

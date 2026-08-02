@@ -2,20 +2,91 @@
    Edit the tables in build_data.py and re-run it instead. */
 window.DT = {
  "updated": "2026-08-02",
- "gameVersion": "1.17",
+ "gameVersion": "1.23",
  "tiers": [
   "D",
   "G",
   "X",
   "R",
-  "B"
+  "B",
+  "L"
  ],
  "tierNames": {
   "D": "Default",
   "G": "Gold",
   "X": "Diamond",
   "R": "Rainbow",
-  "B": "Beskar"
+  "B": "Beskar",
+  "L": "Galactic"
+ },
+ "maxLevels": 30,
+ "stalePaths": {
+  "2": "1.17",
+  "3": "1.17",
+  "4": "1.17"
+ },
+ "chips": {
+  "rarities": [
+   "Common",
+   "Rare",
+   "Epic",
+   "Legend",
+   "Mythic"
+  ],
+  "tiers": [
+   "G",
+   "X",
+   "R",
+   "B",
+   "L"
+  ],
+  "costs": {
+   "Common": {
+    "G": 10,
+    "X": 25,
+    "R": 40,
+    "B": 80,
+    "L": 120
+   },
+   "Rare": {
+    "G": 30,
+    "X": 60,
+    "R": 100,
+    "B": 250,
+    "L": 400
+   },
+   "Epic": {
+    "G": 120,
+    "X": 180,
+    "R": 240,
+    "B": 3000,
+    "L": 6000
+   },
+   "Legend": {
+    "G": 400,
+    "X": 1200,
+    "R": 3000,
+    "B": 7500,
+    "L": 20000
+   },
+   "Mythic": {
+    "G": 4000,
+    "X": 8000,
+    "R": 20000,
+    "B": 40000,
+    "L": 70000
+   }
+  },
+  "suspect": [
+   [
+    "Epic",
+    "B"
+   ],
+   [
+    "Epic",
+    "L"
+   ]
+  ]
  },
  "paths": {
   "1": [
@@ -359,7 +430,7 @@ window.DT = {
       "tier": "R"
      }
     ],
-    "src": "disputed"
+    "src": "confirmed"
    },
    {
     "level": 19,
@@ -416,7 +487,7 @@ window.DT = {
       "tier": "B"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 22,
@@ -435,7 +506,7 @@ window.DT = {
       "tier": "B"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 23,
@@ -454,7 +525,7 @@ window.DT = {
       "tier": "B"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 24,
@@ -473,7 +544,7 @@ window.DT = {
       "tier": "D"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 25,
@@ -492,7 +563,7 @@ window.DT = {
       "tier": "G"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 26,
@@ -511,7 +582,7 @@ window.DT = {
       "tier": "R"
      }
     ],
-    "src": "single"
+    "src": "confirmed"
    },
    {
     "level": 27,
@@ -527,6 +598,63 @@ window.DT = {
      },
      {
       "slug": "snow-mouse",
+      "tier": "B"
+     }
+    ],
+    "src": "confirmed"
+   },
+   {
+    "level": 28,
+    "credits": 45000000000000,
+    "reqs": [
+     {
+      "slug": "proto-roller",
+      "tier": "L"
+     },
+     {
+      "slug": "mo-trak",
+      "tier": "R"
+     },
+     {
+      "slug": "drft-r",
+      "tier": "B"
+     }
+    ],
+    "src": "single"
+   },
+   {
+    "level": 29,
+    "credits": 68000000000000,
+    "reqs": [
+     {
+      "slug": "mecha-droid",
+      "tier": "L"
+     },
+     {
+      "slug": "mono-wlkr",
+      "tier": "L"
+     },
+     {
+      "slug": "ig",
+      "tier": "B"
+     }
+    ],
+    "src": "single"
+   },
+   {
+    "level": 30,
+    "credits": 100000000000000,
+    "reqs": [
+     {
+      "slug": "loadlifter",
+      "tier": "L"
+     },
+     {
+      "slug": "b2-rp",
+      "tier": "L"
+     },
+     {
+      "slug": "kx",
       "tier": "B"
      }
     ],
@@ -2459,6 +2587,11 @@ window.DT = {
      "tier": "B"
     },
     {
+     "path": 1,
+     "level": 30,
+     "tier": "L"
+    },
+    {
      "path": 2,
      "level": 14,
      "tier": "D"
@@ -2530,7 +2663,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "B",
+    "1": "L",
     "2": "B",
     "3": "B",
     "4": "B"
@@ -2879,6 +3012,11 @@ window.DT = {
      "tier": "G"
     },
     {
+     "path": 1,
+     "level": 28,
+     "tier": "B"
+    },
+    {
      "path": 2,
      "level": 26,
      "tier": "X"
@@ -2895,7 +3033,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "G",
+    "1": "B",
     "2": "X",
     "3": "B",
     "4": "G"
@@ -3124,6 +3262,11 @@ window.DT = {
      "tier": "D"
     },
     {
+     "path": 1,
+     "level": 29,
+     "tier": "B"
+    },
+    {
      "path": 2,
      "level": 26,
      "tier": "R"
@@ -3135,7 +3278,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "D",
+    "1": "B",
     "2": "R",
     "3": "R"
    }
@@ -3152,13 +3295,18 @@ window.DT = {
      "tier": "X"
     },
     {
+     "path": 1,
+     "level": 30,
+     "tier": "B"
+    },
+    {
      "path": 2,
      "level": 26,
      "tier": "G"
     }
    ],
    "peak": {
-    "1": "X",
+    "1": "B",
     "2": "G"
    }
   },
@@ -3245,6 +3393,11 @@ window.DT = {
      "tier": "X"
     },
     {
+     "path": 1,
+     "level": 30,
+     "tier": "L"
+    },
+    {
      "path": 2,
      "level": 27,
      "tier": "R"
@@ -3261,7 +3414,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "X",
+    "1": "L",
     "2": "R",
     "3": "D",
     "4": "B"
@@ -3292,6 +3445,11 @@ window.DT = {
      "path": 1,
      "level": 20,
      "tier": "R"
+    },
+    {
+     "path": 1,
+     "level": 29,
+     "tier": "L"
     },
     {
      "path": 2,
@@ -3350,7 +3508,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "R",
+    "1": "L",
     "2": "X",
     "3": "B",
     "4": "B"
@@ -3366,6 +3524,11 @@ window.DT = {
      "path": 1,
      "level": 24,
      "tier": "D"
+    },
+    {
+     "path": 1,
+     "level": 28,
+     "tier": "R"
     },
     {
      "path": 2,
@@ -3389,7 +3552,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "D",
+    "1": "R",
     "2": "B",
     "3": "G",
     "4": "R"
@@ -3427,6 +3590,11 @@ window.DT = {
      "tier": "B"
     },
     {
+     "path": 1,
+     "level": 29,
+     "tier": "L"
+    },
+    {
      "path": 2,
      "level": 17,
      "tier": "G"
@@ -3468,7 +3636,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "B",
+    "1": "L",
     "2": "B",
     "3": "B",
     "4": "B"
@@ -3695,6 +3863,11 @@ window.DT = {
      "tier": "B"
     },
     {
+     "path": 1,
+     "level": 28,
+     "tier": "L"
+    },
+    {
      "path": 2,
      "level": 13,
      "tier": "D"
@@ -3746,7 +3919,7 @@ window.DT = {
     }
    ],
    "peak": {
-    "1": "B",
+    "1": "L",
     "2": "B",
     "3": "B",
     "4": "B"

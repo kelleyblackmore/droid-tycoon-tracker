@@ -24,6 +24,10 @@
   --t-X: #62d0ec;
   --t-R: #c77dff;
   --t-B: #cfd8e3;
+  --t-L: #ff7ac8;
+  /* Galactic sits above Beskar, so it gets the one treatment no other tier
+     has -- a gradient rather than a flat colour. */
+  --t-L-fill: linear-gradient(135deg, #ff7ac8 0%, #b18cff 45%, #62d0ec 100%);
 
   --radius: 12px;
   --radius-sm: 8px;
@@ -393,6 +397,7 @@ h2 { font-size: 20px; }
 .pip[data-have="1"][data-tier="X"] { background: var(--t-X); border-color: var(--t-X); }
 .pip[data-have="1"][data-tier="R"] { background: var(--t-R); border-color: var(--t-R); }
 .pip[data-have="1"][data-tier="B"] { background: var(--t-B); border-color: var(--t-B); }
+.pip[data-have="1"][data-tier="L"] { background: var(--t-L-fill); border-color: var(--t-L); }
 
 .pip[data-owned="1"] { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35); }
 
@@ -470,6 +475,21 @@ h2 { font-size: 20px; }
   gap: 8px;
   align-items: baseline;
 }
+
+.path-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--accent-dim);
+  background: #241c08;
+  border-radius: var(--radius-sm);
+  color: #f0d08a;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.path-note[hidden] { display: none; }
 
 /* Single-sourced levels are the common case on paths 2-4, so they stay quiet. */
 .order-warn.soft {
@@ -560,6 +580,7 @@ h2 { font-size: 20px; }
 .req[data-tier="X"] .tier { color: var(--t-X); }
 .req[data-tier="R"] .tier { color: var(--t-R); }
 .req[data-tier="B"] .tier { color: var(--t-B); }
+.req[data-tier="L"] .tier { color: var(--t-L); }
 
 /* ---------- upgrade planner ---------- */
 
@@ -608,6 +629,71 @@ h2 { font-size: 20px; }
 .up-arrow b[data-tier="X"] { color: var(--t-X); }
 .up-arrow b[data-tier="R"] { color: var(--t-R); }
 .up-arrow b[data-tier="B"] { color: var(--t-B); }
+.up-arrow b[data-tier="L"] { color: var(--t-L); }
+
+/* ---------- upgrade chip costs ---------- */
+
+/* Six columns don't fit a phone, so the table scrolls inside its own box
+   rather than pushing the page sideways. */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.chips {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 460px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.chips th,
+.chips td {
+  padding: 9px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+
+.chips tbody tr:last-child th,
+.chips tbody tr:last-child td { border-bottom: none; }
+
+.chips thead th {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--bg-2);
+  position: sticky;
+  top: 0;
+}
+
+.chips thead th[data-tier="G"] { color: var(--t-G); }
+.chips thead th[data-tier="X"] { color: var(--t-X); }
+.chips thead th[data-tier="R"] { color: var(--t-R); }
+.chips thead th[data-tier="B"] { color: var(--t-B); }
+.chips thead th[data-tier="L"] { color: var(--t-L); }
+
+.chips tbody th {
+  text-align: left;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.chips tbody tr:hover { background: var(--panel-2); }
+
+.chips td { color: var(--ink-2); }
+
+.chips td.suspect {
+  color: var(--warn);
+  cursor: help;
+}
 
 /* ---------- catalog ---------- */
 
@@ -740,6 +826,7 @@ h2 { font-size: 20px; }
 .lvchip[data-tier="X"] { border-color: #1f4d5c; color: var(--t-X); }
 .lvchip[data-tier="R"] { border-color: #4a2c66; color: var(--t-R); }
 .lvchip[data-tier="B"] { border-color: #58646f; color: var(--t-B); }
+.lvchip[data-tier="L"] { border-color: #7d3f66; color: var(--t-L); }
 
 .card-own {
   border-top: 1px solid var(--line-soft);

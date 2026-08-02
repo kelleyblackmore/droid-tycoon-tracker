@@ -9,10 +9,12 @@
 
   var el = {
     tabs: document.getElementById("tabs"),
+    pathNote: document.getElementById("path-note"),
     order: document.getElementById("order"),
     ladder: document.getElementById("ladder"),
     upgrades: document.getElementById("upgrades"),
     upgradeNote: document.getElementById("upgrade-note"),
+    chips: document.getElementById("chips"),
     updated: document.getElementById("updated"),
     version: document.getElementById("version")
   };
@@ -40,6 +42,36 @@
       b.addEventListener("click", function () { T.setPath(n); });
       el.tabs.appendChild(b);
     });
+  }
+
+  /* ---------- stale-path notice ----------
+   *
+   * Path 1 is checked against the current game version; paths 2-4 have not
+   * been re-checked since an older one. A ladder that might be out of date
+   * should say so rather than look as authoritative as the one that isn't.
+   */
+
+  function renderPathNote() {
+    var stale = (DT.stalePaths || {})[String(S.path)];
+    var short = T.maxLevel(S.path) < DT.maxLevels;
+    el.pathNote.textContent = "";
+    if (!stale && !short) {
+      el.pathNote.hidden = true;
+      return;
+    }
+    el.pathNote.hidden = false;
+
+    var bits = [];
+    if (stale) {
+      bits.push("This ladder was last checked against game version " + stale +
+        "; the game is on " + DT.gameVersion + ".");
+    }
+    if (short) {
+      bits.push("Rebirths " + (T.maxLevel(S.path) + 1) + "–" + DT.maxLevels +
+        " are not documented for this path yet.");
+    }
+    el.pathNote.innerHTML = "<span>&#9888;</span><span>" + bits.join(" ") +
+      " Path 1 is current — see DATA_NOTES.md.</span>";
   }
 
   /* ---------- work order ---------- */
@@ -164,6 +196,68 @@
     el.order.appendChild(foot);
   }
 
+  /* ---------- upgrade chip costs ----------
+   *
+   * Reference only. Cost depends on the droid's rarity, which this project
+   * does not track per droid, so the planner can't do the arithmetic for you
+   * -- you read your droid's rarity off its card in game and find the row.
+   * Rendered once; nothing here depends on progress.
+   */
+
+  function renderChips() {
+    var c = DT.chips;
+    if (!c) return;
+
+    var suspect = {};
+    (c.suspect || []).forEach(function (s) { suspect[s[0] + "/" + s[1]] = true; });
+
+    var t = document.createElement("table");
+    t.className = "chips";
+
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    hr.appendChild(th("Rarity", ""));
+    c.tiers.forEach(function (tier) {
+      hr.appendChild(th(T.tierName(tier), tier));
+    });
+    thead.appendChild(hr);
+    t.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    c.rarities.forEach(function (rarity) {
+      var tr = document.createElement("tr");
+      var rh = document.createElement("th");
+      rh.scope = "row";
+      rh.textContent = rarity;
+      tr.appendChild(rh);
+      c.tiers.forEach(function (tier) {
+        var td = document.createElement("td");
+        var n = c.costs[rarity][tier];
+        td.textContent = n.toLocaleString("en-US");
+        if (suspect[rarity + "/" + tier]) {
+          td.className = "suspect";
+          td.title = "Breaks the progression the rest of the table follows — " +
+            "verify in game. See DATA_NOTES.md.";
+          td.appendChild(document.createTextNode(" ?"));
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    t.appendChild(tbody);
+
+    el.chips.textContent = "";
+    el.chips.appendChild(t);
+
+    function th(label, tier) {
+      var e = document.createElement("th");
+      e.scope = "col";
+      e.textContent = label;
+      if (tier) e.dataset.tier = tier;
+      return e;
+    }
+  }
+
   /* ---------- ladder ---------- */
 
   function renderLadder() {
@@ -273,6 +367,7 @@
 
   function renderAll() {
     renderTabs();
+    renderPathNote();
     renderOrder();
     renderLadder();
     renderUpgrades();
@@ -282,6 +377,7 @@
 
   el.updated.textContent = DT.updated;
   el.version.textContent = DT.gameVersion;
+  renderChips();
 
   document.getElementById("reset").addEventListener("click", function () {
     if (confirm("Clear all saved progress on this device?")) T.reset();

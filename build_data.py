@@ -9,7 +9,11 @@ One line per level, in level order:
 
     Droid TIER | Droid TIER | Droid TIER
 
-Tier letters: D Default, G Gold, X Diamond, R Rainbow, B Beskar.
+Tier letters: D Default, G Gold, X Diamond, R Rainbow, B Beskar, L Galactic.
+(D and G were taken when Diamond and Galactic came along, hence X and L.)
+
+Paths may be different lengths -- a path stops at the last line you give it, so a
+ladder whose late levels are not known yet simply ends early.
 
 Name spellings are normalised through CANON, so you can paste straight from a
 guide without tidying it up first. Anything unmapped keeps the spelling you
@@ -32,15 +36,20 @@ OUT = ROOT / "assets" / "js" / "data.js"
 UPDATED = "2026-08-02"
 
 # Game version these tables describe. Put this in the commit message too.
-GAME_VERSION = "1.17"
+# Path 1 is verified against a v1.23 chart; paths 2-4 have not been re-checked
+# since v1.17, which is what STALE_PATHS below marks in the UI.
+GAME_VERSION = "1.23"
 
-TIERS = ["D", "G", "X", "R", "B"]
+# Variant ladder, lowest to highest. Order is what drives "a higher variant
+# satisfies a lower gate", so keep it sorted.
+TIERS = ["D", "G", "X", "R", "B", "L"]
 TIER_NAMES = {
     "D": "Default",
     "G": "Gold",
     "X": "Diamond",
     "R": "Rainbow",
     "B": "Beskar",
+    "L": "Galactic",
 }
 
 # Credit thresholds are identical on all four paths; only the droid gates move.
@@ -72,7 +81,41 @@ CREDITS = [
     13_500_000_000_000,
     21_000_000_000_000,
     32_000_000_000_000,
+    45_000_000_000_000,
+    68_000_000_000_000,
+    100_000_000_000_000,
 ]
+
+# Upgrade chip cost to take a droid *into* each tier, by the droid's rarity.
+# There is no entry for Default -- that is where a droid starts.
+#
+# Transcribed from the v1.23 community chart. Rarity is a property of the droid
+# that this project does not track, so this is a reference table rather than
+# something the upgrade planner can do arithmetic with.
+CHIP_RARITIES = ["Common", "Rare", "Epic", "Legend", "Mythic"]
+CHIP_TIERS = ["G", "X", "R", "B", "L"]
+CHIP_COSTS = {
+    "Common": {"G": 10,   "X": 25,   "R": 40,    "B": 80,    "L": 120},
+    "Rare":   {"G": 30,   "X": 60,   "R": 100,   "B": 250,   "L": 400},
+    "Epic":   {"G": 120,  "X": 180,  "R": 240,   "B": 3000,  "L": 6000},
+    "Legend": {"G": 400,  "X": 1200, "R": 3000,  "B": 7500,  "L": 20000},
+    "Mythic": {"G": 4000, "X": 8000, "R": 20000, "B": 40000, "L": 70000},
+}
+
+# Cells worth a second look before trusting. The Epic row's Beskar and Galactic
+# costs break the progression every other row follows (roughly 2-3x per tier)
+# with a 12.5x jump, and they land above the Legend row's Rainbow cost. Either
+# the game is genuinely spiky there or the chart is wrong; flagged in the UI
+# rather than quietly corrected. See DATA_NOTES.md.
+CHIP_SUSPECT = [("Epic", "B"), ("Epic", "L")]
+
+# Paths whose tables have not been re-checked against the current game version.
+# Surfaced in the UI so a stale ladder says so rather than looking authoritative.
+STALE_PATHS = {
+    2: "1.17",
+    3: "1.17",
+    4: "1.17",
+}
 
 # Spelling normalisation. Keys are compared case-insensitively with spaces,
 # hyphens and dots stripped, so only genuinely different spellings need an
@@ -159,16 +202,14 @@ FAMILY = {
 #   confirmed -- two or more genuinely independent sources agree
 #   single    -- one source only; verify in game before a long grind
 #   disputed  -- sources disagree; the shipped value is the majority reading
-CONFIDENCE = {
-    # Path 1 levels 1-20 are backed by Insider Gaming and iGeeksBlog
-    # independently, except level 18 where they disagree on the first droid.
-    (1, 18): "disputed",
-}
-for _lvl in range(1, 21):
-    CONFIDENCE.setdefault((1, _lvl), "confirmed")
-# Everything else -- path 1 levels 21-27, and all of paths 2-4 -- traces back
-# to Insider Gaming alone. droidtycoonguide.com was unreachable when these
-# tables were built (see SOURCES.md).
+CONFIDENCE = {}
+# Path 1, levels 1-27: the v1.23 community chart agrees with Insider Gaming on
+# all 27, which also settles the old level-18 disagreement in favour of BB9.
+for _lvl in range(1, 28):
+    CONFIDENCE[(1, _lvl)] = "confirmed"
+# Path 1, levels 28-30 come from that chart alone -- no other source lists them.
+# Everything on paths 2-4 still traces back to Insider Gaming alone, and has not
+# been re-checked since v1.17. Both fall through to the "single" default.
 
 PATHS = {}
 
@@ -200,6 +241,9 @@ BB9 B               | Cyclo-GRAV B      | MO-Trak D
 B2-RP B             | IG D              | Drift-R G
 Cycolens G          | Loadlifter X      | RIC-1200 R
 KX X                | Tri-TEK R         | Snow Mouse B
+Proto-Roller L      | MO-Trak R         | Drift-R B
+Mecha-Droid L       | Mono-WLKR L       | IG B
+Loadlifter L        | B2-RP L           | KX B
 """
 
 PATHS[2] = """
@@ -324,9 +368,11 @@ def initials(name: str) -> str:
 def parse_path(text: str, path_no: int, problems: list[str]) -> list[dict]:
     levels = []
     lines = [ln.strip() for ln in text.strip().splitlines() if ln.strip()]
-    if len(lines) != len(CREDITS):
+    # A short path is allowed -- it just means the late levels are not known
+    # yet. A path longer than the credit table is a genuine mistake.
+    if len(lines) > len(CREDITS):
         problems.append(
-            f"path {path_no}: {len(lines)} levels but {len(CREDITS)} credit values"
+            f"path {path_no}: {len(lines)} levels but only {len(CREDITS)} credit values"
         )
     for i, line in enumerate(lines):
         lvl = i + 1
@@ -402,6 +448,16 @@ def build():
             "peak": peak,
         }
 
+    # Chip table must cover every rarity and every upgradeable tier.
+    for rarity in CHIP_RARITIES:
+        row = CHIP_COSTS.get(rarity, {})
+        missing = [t for t in CHIP_TIERS if t not in row]
+        if missing:
+            problems.append(f"chip costs: {rarity} missing {', '.join(missing)}")
+    for t in CHIP_TIERS:
+        if t not in TIER_NAMES:
+            problems.append(f"chip costs: unknown tier {t}")
+
     # Validation the CI check in PROJECT_PLAN.md M5 asks for.
     for n, levels in paths.items():
         for lv in levels:
@@ -433,6 +489,14 @@ def build():
         "gameVersion": GAME_VERSION,
         "tiers": TIERS,
         "tierNames": TIER_NAMES,
+        "maxLevels": len(CREDITS),
+        "stalePaths": {str(k): v for k, v in STALE_PATHS.items()},
+        "chips": {
+            "rarities": CHIP_RARITIES,
+            "tiers": CHIP_TIERS,
+            "costs": CHIP_COSTS,
+            "suspect": [[r, t] for r, t in CHIP_SUSPECT],
+        },
         "paths": paths,
         "droids": droids,
     }

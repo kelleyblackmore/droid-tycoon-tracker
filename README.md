@@ -6,9 +6,12 @@ Star Wars: Droid Tycoon cycles through four different rebirth requirement ladder
 your first run; each Super Rebirth pushes you to the next path, and after Path 4 you loop back
 to Path 1. Credit costs are the same on every path — only the droid gates change.
 
+Path 1 runs to rebirth 30 and is verified against the current game version; paths 2–4 stop at
+27 and are older data. The site tells you which you're looking at.
+
 Also here: [PROJECT_PLAN.md](PROJECT_PLAN.md) for what's next and the patch-day runbook,
 [SOURCES.md](SOURCES.md) for where every number came from, and [DATA_NOTES.md](DATA_NOTES.md)
-for the handful of levels the sources disagree about.
+for how far each path can be trusted.
 
 Two pages:
 
@@ -16,6 +19,9 @@ Two pages:
   the upgrades worth chasing next.
 - **`catalog.html`** — every droid used as a gate, with the path, level and variant each one is
   asked for. You can mark ownership from here too.
+
+The tracker page also carries the upgrade chip cost table (chips to take one droid into each
+variant, by the droid's rarity).
 
 ## Deploy to GitHub Pages
 
@@ -62,9 +68,11 @@ To use `.webp` or `.jpg` instead, change `EXT` in `portrait()` inside `assets/js
 
 ## Updating requirements after a patch
 
-All 108 levels live in `build_data.py` as readable tables — one line per level,
+All 111 levels live in `build_data.py` as readable tables — one line per level,
 `Droid TIER | Droid TIER | Droid TIER`, where the tier letter is `D` Default, `G` Gold,
-`X` Diamond, `R` Rainbow, `B` Beskar. Edit the table, then:
+`X` Diamond, `R` Rainbow, `B` Beskar, `L` Galactic. (`X` and `L` because `D` and `G` were
+already taken when Diamond and Galactic arrived.) Paths may be different lengths — a path
+just ends at its last row. Edit the table, then:
 
 ```bash
 python3 build_data.py     # rewrites assets/js/data.js
@@ -83,6 +91,8 @@ without writing anything — that's the form to wire into CI.
 
 ## How the tracker thinks
 
+- **Six variants**, lowest to highest: Default, Gold, Diamond, Rainbow, Beskar, Galactic.
+  Only path 1's rebirths 28–30 gate on Galactic.
 - **A higher variant satisfies a lower gate.** Own a Beskar R7 and every R7 gate below it is
   covered. That's why you record the *best* variant you hold, and why the upgrade list shows
   the *peak* variant asked for across the rest of the path — the number to aim at, not the
@@ -98,20 +108,23 @@ Every level carries a confidence marker, shown in the ladder and on the work ord
 
 | Marker | Meaning | Levels |
 | --- | --- | --- |
-| `confirmed` | two or more independent sources agree | 19 |
-| `disputed` | sources disagree; the majority reading is shipped | 1 |
-| `single` | one source only — check in game before a long grind | 88 |
+| `confirmed` | two or more independent sources agree | 27 |
+| `single` | one source only — check in game before a long grind | 84 |
+| `disputed` | sources disagree; the majority reading is shipped | 0 |
 
-Path 1 levels 1–20 are confirmed against Insider Gaming and iGeeksBlog independently, except
-level 18 where they disagree. Everything else — path 1's late game and all of paths 2–4 —
-traces back to Insider Gaming alone, because the community wiki and droidtycoonguide.com were
-both unreachable when these tables were built (HTTP 402 and 404 respectively).
+**Path 1 is verified and current.** All 27 of its original levels match a v1.23 community chart
+exactly, which also settled the one level the sources used to disagree about, and it now runs
+to rebirth 30.
 
-That's a lot of `single`, and it is deliberately not dressed up. [DATA_NOTES.md](DATA_NOTES.md)
-has the details, including which levels look like source copy-paste artifacts. Re-checking
-paths 2–4 against droidtycoonguide.com when it comes back is the highest-value data task
-outstanding.
+**Paths 2–4 are stale and single-sourced.** They trace back to Insider Gaming alone and have
+not been re-checked since v1.17, because the community wiki and droidtycoonguide.com were both
+unreachable when these tables were built (HTTP 402 and 404). Their levels 28–30 are unknown, so
+those ladders stop at 27. The tracker says so on those paths rather than letting them look as
+solid as path 1.
 
-Current as of 2 August 2026, game version 1.17.
+[DATA_NOTES.md](DATA_NOTES.md) has the details, including which levels look like source
+copy-paste artifacts. Re-checking paths 2–4 is the highest-value data task outstanding.
+
+Current as of 2 August 2026, game version 1.23.
 
 Fan-made and unofficial. Not affiliated with Epic Games, Lucasfilm or Disney.

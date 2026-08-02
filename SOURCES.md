@@ -6,6 +6,7 @@ Where the numbers came from, and where to look when the game patches.
 
 | Source | Use it for | Link | Status 2026-08-02 |
 | --- | --- | --- | --- |
+| **v1.23 community chart (Cycle 1)** | Path 1, levels 1–30, plus the Galactic tier and the upgrade chip costs. Supplied as an image; transcribed by hand into `build_data.py` | supplied directly | current |
 | Insider Gaming — Super Rebirth requirements | All four paths, levels 1–27. **The shipped tables come from here.** | https://insider-gaming.com/fortnite-droid-tycoon-super-rebirth-requirements/ | reachable |
 | Insider Gaming — standard rebirth requirements | Path 1, levels 1–23. Same publisher as the above, so it corroborates but doesn't count as independent | https://insider-gaming.com/fortnite-star-wars-droid-tycoon-rebirth-requirements/ | reachable |
 | iGeeksBlog — Rebirth requirements | Path 1, levels 1–20. The independent check that confirms most of path 1. Uses "Any Legendary" instead of naming a variant | https://www.igeeksblog.com/fortnite-droid-tycoon-rebirth-requirements/ | reachable |
@@ -15,9 +16,9 @@ Where the numbers came from, and where to look when the game patches.
 | droidtycoonguide.com — Updates | Dated changelog, more readable than the wiki's | https://droidtycoonguide.com/updates/ | untested |
 | Community tracker sheet (Cait & Omega) | The spreadsheet both guide sites cross-reference. Use it to settle disagreements | https://docs.google.com/spreadsheets/d/1otLCKSCMKICMlnefirQ8KZhh_rdZTd5Mp8h0UYFUiqg/edit | untested |
 
-The two marked failures are the reason 88 of 108 levels ship as `single`. Retry them — if
-droidtycoonguide.com returns, cross-checking paths 2–4 against it is the single highest-value
-data task outstanding. See [DATA_NOTES.md](DATA_NOTES.md).
+The two marked failures are a large part of why 84 of 111 levels ship as `single` — every one
+of them on paths 2–4. A v1.23 chart for cycles 2, 3 and 4, in the style of the cycle 1 one,
+would fix that faster than either site coming back. See [DATA_NOTES.md](DATA_NOTES.md).
 
 ## Secondary
 
@@ -46,13 +47,18 @@ data task outstanding. See [DATA_NOTES.md](DATA_NOTES.md).
 
 ## Provenance of the shipped data
 
-- **Path 1, levels 1–20** — Insider Gaming and iGeeksBlog agree independently. Marked
-  `confirmed`, except level 18 where they disagree on the first droid (marked `disputed`; see
-  DATA_NOTES.md).
-- **Path 1, levels 21–27** — Insider Gaming only. Its two pages agree with each other, but
-  same publisher, so by rule 2 below that is one source. Marked `single`.
-- **Paths 2–4, all levels** — Insider Gaming only. Marked `single`. The wiki and
-  droidtycoonguide.com would be the independent checks and neither could be reached.
+- **Path 1, levels 1–27** — the v1.23 chart matches Insider Gaming on all 27 levels exactly,
+  checked programmatically. Marked `confirmed`. This also settled the old level-18
+  disagreement with iGeeksBlog in favour of BB9 (see DATA_NOTES.md).
+- **Path 1, levels 28–30** — the v1.23 chart alone; no other source lists them. Marked
+  `single`. These are the only levels that gate on Galactic droids.
+- **Paths 2–4, all levels** — Insider Gaming only, and not re-checked since v1.17. Marked
+  `single`, and the tracker shows a version-skew notice on those paths. Their levels 28–30 are
+  undocumented, so those ladders stop at 27.
+- **The variant ladder is six tiers** — Default, Gold, Diamond, Rainbow, Beskar, Galactic. The
+  Insider Gaming guides predate Galactic and describe five.
+- **Upgrade chip costs** — v1.23 chart only. Two cells are flagged as suspect in the UI; see
+  DATA_NOTES.md.
 - Credit thresholds are identical across all four paths and agree across every source that
   lists them.
 - Requirements from Rebirth 11 up were rebalanced in the 12 May 2026 update, and 21–23 were
