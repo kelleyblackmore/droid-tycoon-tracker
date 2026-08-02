@@ -1,0 +1,324 @@
+/* Shared helpers for both pages. Expects window.DT from data.js. */
+
+(function () {
+  "use strict";
+
+  var DT = window.DT;
+  var KEY = "droid-tycoon-tracker/v1";
+
+  /* ---------- progress state ----------
+   *
+   * Stored in localStorage only. Shape:
+   *   { path: 1..4, level: 1..27, owned: { slug: "D"|"G"|"X"|"R"|"B" } }
+   *
+   * `owned` records the *best* variant you hold, because a higher variant
+   * satisfies a lower gate. Logging a Super Rebirth clears it -- the game
+   * takes your droids.
+   */
+
+  var listeners = [];
+  var state = load();
+
+  function blank() {
+    return { path: 1, level: 1, owned: {} };
+  }
+
+  function load() {
+    var s = blank();
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return s;
+      var got = JSON.parse(raw);
+      if (got && typeof got === "object") {
+        if (DT.paths[got.path]) s.path = got.path;
+        if (got.level >= 1 && got.level <= maxLevel(s.path)) s.level = got.level;
+        if (got.owned && typeof got.owned === "object") {
+          Object.keys(got.owned).forEach(function (slug) {
+            if (DT.droids[slug] && DT.tiers.indexOf(got.owned[slug]) !== -1) {
+              s.owned[slug] = got.owned[slug];
+            }
+          });
+        }
+      }
+    } catch (e) {
+      /* corrupt or unavailable storage -- start clean rather than break */
+    }
+    return s;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      /* private mode / quota -- the page still works for this session */
+    }
+  }
+
+  function emit() {
+    listeners.forEach(function (fn) { fn(state); });
+  }
+
+  function commit() {
+    save();
+    emit();
+  }
+
+  /* ---------- queries ---------- */
+
+  function maxLevel(path) {
+    return DT.paths[path] ? DT.paths[path].length : 0;
+  }
+
+  function levelData(path, level) {
+    var rows = DT.paths[path] || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].level === level) return rows[i];
+    }
+    return null;
+  }
+
+  function tierIndex(t) {
+    return DT.tiers.indexOf(t);
+  }
+
+  /* A gate is met when the variant you hold is at least the one asked for. */
+  function meets(slug, tier) {
+    var have = state.owned[slug];
+    return !!have && tierIndex(have) >= tierIndex(tier);
+  }
+
+  function levelMet(path, level) {
+    var lv = levelData(path, level);
+    if (!lv) return false;
+    return lv.reqs.every(function (r) { return meets(r.slug, r.tier); });
+  }
+
+  /* Highest variant this path still asks for, from `fromLevel` onward.
+   * That is the number to aim at when upgrading -- not the next step. */
+  function peakAhead(path, fromLevel) {
+    var out = {};
+    (DT.paths[path] || []).forEach(function (lv) {
+      if (lv.level < fromLevel) return;
+      lv.reqs.forEach(function (r) {
+        if (!out[r.slug] || tierIndex(r.tier) > tierIndex(out[r.slug].tier)) {
+          out[r.slug] = { tier: r.tier, level: lv.level };
+        }
+      });
+    });
+    return out;
+  }
+
+  /* ---------- mutations ---------- */
+
+  function setPath(path) {
+    if (!DT.paths[path] || state.path === path) return;
+    state.path = path;
+    if (state.level > maxLevel(path)) state.level = maxLevel(path);
+    commit();
+  }
+
+  function setLevel(level) {
+    level = Math.max(1, Math.min(maxLevel(state.path), level));
+    if (state.level === level) return;
+    state.level = level;
+    commit();
+  }
+
+  function setOwned(slug, tier) {
+    if (!DT.droids[slug]) return;
+    if (tier === null || state.owned[slug] === tier) {
+      delete state.owned[slug];
+    } else if (tierIndex(tier) !== -1) {
+      state.owned[slug] = tier;
+    }
+    commit();
+  }
+
+  /* Advancing a rebirth keeps your droids -- the game does not take them. */
+  function advance() {
+    if (state.level < maxLevel(state.path)) {
+      state.level += 1;
+      commit();
+    }
+  }
+
+  /* A Super Rebirth moves you to the next path and wipes your droids. */
+  function superRebirth() {
+    var next = state.path + 1;
+    if (!DT.paths[next]) next = 1;
+    state.path = next;
+    state.level = 1;
+    state.owned = {};
+    commit();
+  }
+
+  /* Mutate in place -- callers hold a reference to `state`. */
+  function reset() {
+    var fresh = blank();
+    state.path = fresh.path;
+    state.level = fresh.level;
+    state.owned = fresh.owned;
+    commit();
+  }
+
+  function onChange(fn) {
+    listeners.push(fn);
+  }
+
+  /* ---------- formatting ---------- */
+
+  var UNITS = [
+    [1e12, "T"],
+    [1e9, "B"],
+    [1e6, "M"],
+    [1e3, "K"]
+  ];
+
+  function credits(n) {
+    for (var i = 0; i < UNITS.length; i++) {
+      if (n >= UNITS[i][0]) {
+        var v = n / UNITS[i][0];
+        var s = v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+        return s.replace(/\.0+$/, "").replace(/(\.\d)0$/, "$1") + UNITS[i][1];
+      }
+    }
+    return String(n);
+  }
+
+  function exact(n) {
+    return n.toLocaleString("en-US");
+  }
+
+  function tierName(t) {
+    return DT.tierNames[t] || t;
+  }
+
+  /* ---------- portraits ----------
+   *
+   * Portraits are optional. Until assets/droids/<slug>.png exists, show a
+   * stencil badge with the droid's initials. Change the extension here to
+   * switch the whole site to .webp or .jpg.
+   */
+
+  var EXT = ".png";
+
+  function portraitPath(slug) {
+    return "assets/droids/" + slug + EXT;
+  }
+
+  function portrait(slug, big) {
+    var d = DT.droids[slug];
+    var cls = big ? " lg" : "";
+    var badge = document.createElement("div");
+    badge.className = "badge" + cls;
+    badge.textContent = d ? d.initials : "?";
+    badge.setAttribute("aria-hidden", "true");
+    if (!d) return badge;
+
+    var img = document.createElement("img");
+    img.className = "portrait" + cls;
+    img.loading = "lazy";
+    img.alt = "";
+    img.src = portraitPath(slug);
+    img.style.display = "none";
+    img.addEventListener("load", function () {
+      img.style.display = "";
+      if (badge.parentNode) badge.parentNode.removeChild(badge);
+    });
+    img.addEventListener("error", function () {
+      if (img.parentNode) img.parentNode.removeChild(img);
+    });
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(badge);
+    frag.appendChild(img);
+    return frag;
+  }
+
+  /* ---------- tier pips ----------
+   *
+   * Five buttons, D through B. Tap the variant you own; tap it again to
+   * clear. Everything at or below your pick reads as satisfied.
+   */
+
+  function pips(slug, needTier) {
+    var wrap = document.createElement("div");
+    wrap.className = "pips";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label",
+      "Variant owned for " + (DT.droids[slug] ? DT.droids[slug].name : slug));
+
+    DT.tiers.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pip";
+      b.dataset.tier = t;
+      b.textContent = t;
+      b.title = tierName(t);
+
+      var have = state.owned[slug];
+      var owns = !!have && tierIndex(have) >= tierIndex(t);
+      if (owns) b.dataset.have = "1";
+      if (have === t) b.dataset.owned = "1";
+      if (needTier && t === needTier) b.dataset.need = "1";
+
+      b.setAttribute("aria-pressed", have === t ? "true" : "false");
+      b.setAttribute("aria-label",
+        tierName(t) + (needTier === t ? " (required)" : ""));
+
+      b.addEventListener("click", function () {
+        setOwned(slug, have === t ? null : t);
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  /* ---------- confidence flag ---------- */
+
+  var FLAG_TEXT = {
+    confirmed: "confirmed",
+    single: "one source",
+    disputed: "sources differ"
+  };
+
+  var FLAG_TITLE = {
+    confirmed: "Two or more independent sources agree on this level.",
+    single: "Only one source covers this level -- check the in-game panel.",
+    disputed: "Sources disagree here. See DATA_NOTES.md."
+  };
+
+  function flag(src) {
+    var el = document.createElement("span");
+    el.className = "flag " + src;
+    el.textContent = FLAG_TEXT[src] || src;
+    el.title = FLAG_TITLE[src] || "";
+    return el;
+  }
+
+  /* ---------- exports ---------- */
+
+  window.TRACKER = {
+    state: state,
+    onChange: onChange,
+    setPath: setPath,
+    setLevel: setLevel,
+    setOwned: setOwned,
+    advance: advance,
+    superRebirth: superRebirth,
+    reset: reset,
+    maxLevel: maxLevel,
+    levelData: levelData,
+    meets: meets,
+    levelMet: levelMet,
+    peakAhead: peakAhead,
+    tierIndex: tierIndex,
+    tierName: tierName,
+    credits: credits,
+    exact: exact,
+    portrait: portrait,
+    portraitPath: portraitPath,
+    pips: pips,
+    flag: flag
+  };
+})();

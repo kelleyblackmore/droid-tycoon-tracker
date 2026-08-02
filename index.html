@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droid Tycoon Rebirth Tracker</title>
+<meta name="description" content="Which three droids do I need right now? A rebirth requirement tracker for Star Wars: Droid Tycoon, covering all four progression paths.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0d12">
+
+<meta property="og:title" content="Droid Tycoon Rebirth Tracker">
+<meta property="og:description" content="Which three droids do I need right now? All four rebirth paths, tracked.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23ffb020'/%3E%3Crect x='9' y='19' width='14' height='7' rx='2' fill='%238494a8'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="dot"></span>Droid Tycoon <span style="color:var(--ink-3);font-weight:600">Rebirth Tracker</span></a>
+    <nav class="nav">
+      <a href="index.html" aria-current="page">Tracker</a>
+      <a href="catalog.html">Droids</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="section" style="margin-top:24px">
+    <h1 style="font-size:26px">Which three droids do I need right now?</h1>
+    <p class="lede">
+      Pick your path, mark the variants you own, and the work order below shows the gate
+      you are actually standing in front of. Progress is saved on this device only.
+    </p>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Rebirth path"></div>
+
+  <section class="order" id="order" aria-label="Current requirement"></section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Upgrades worth chasing</h2>
+      <span class="section-note" id="upgrade-note"></span>
+    </div>
+    <div class="upgrades" id="upgrades"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>The ladder</h2>
+      <span class="section-note">Tap any level to jump to it.</span>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <footer class="foot">
+    <span>Requirements verified <strong id="updated" class="mono"></strong>, game version <strong id="version" class="mono"></strong>.</span>
+    <span class="sep">·</span>
+    <span>Fan-made and unofficial. Not affiliated with Epic Games, Lucasfilm or Disney.</span>
+    <span class="sep">·</span>
+    <button class="btn ghost no-print" id="reset" style="font-size:12px;padding:4px 10px">Clear progress</button>
+  </footer>
+
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tracker.js"></script>
+</body>
+</html>
