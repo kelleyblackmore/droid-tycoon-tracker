@@ -7,9 +7,10 @@ you're currently on.
 **Non-goals:** a full game wiki, droid economy stats, a build calculator, anything with a
 backend or an account. If it needs a server, it's out of scope.
 
-**Status:** v0.1 built — four paths × 27 levels, tracker, upgrade planner, droid catalog,
-stencil-badge portrait fallbacks, per-level confidence markers. Committed locally, not yet
-pushed.
+**Status:** v0.1 published at
+<https://kelleyblackmore.github.io/droid-tycoon-tracker/> — four paths × 27 levels, tracker,
+upgrade planner, droid catalog, stencil-badge portrait fallbacks, per-level confidence markers.
+Next up is M2 (portraits) and the M3 re-check of paths 2–4.
 
 ---
 
@@ -20,21 +21,23 @@ pushed.
 The point of this one is that the URL exists and your kids can open it on a tablet.
 
 - [x] `git init`, first commit
-- [ ] Push to `kelleyblackmore/droid-tycoon-tracker`
-- [ ] Settings → Pages → deploy from `main` / root
+- [x] Push to `kelleyblackmore/droid-tycoon-tracker`
+- [x] Pages deploying from `main` / root
 - [x] Confirm `.nojekyll` is committed (underscore-free here, but it also stops Jekyll from
       choking on anything added later)
-- [ ] Open the live URL on a phone — check the work order card, tab row, and that tapping a
-      droid bay sticks after a refresh
-- [ ] Fill in the repo description and topics; link the live site in the About panel
+- [ ] **Open the live URL on your phone, on cell data** — the last unticked box. Check the work
+      order card, tab row, and that tapping a droid bay sticks after a refresh
+- [x] Fill in the repo description and topics; link the live site in the About panel
 - [x] Add `LICENSE` — MIT for the code. Say plainly in the README that requirement data is
       community-sourced and the project is unofficial
 
 **Done when:** the site loads over HTTPS from a phone on cell data and progress survives a
 reload.
 
-*Verified locally already: 375px viewport has no horizontal scroll, gates stack to one column,
-tap targets are 42px, and ownership survives a reload and carries between the two pages.*
+*Verified on the live deploy: all four paths × 27 levels render, fonts load, a Rainbow droid
+satisfies a Gold gate, no console errors. Verified at a 375px viewport: no horizontal scroll,
+gates stack to one column, 42px tap targets, ownership survives a reload and carries between
+the two pages. What's left is a real phone on a real cell connection.*
 
 ### M2 — Portraits (the catalog, spread over a few sessions)
 
