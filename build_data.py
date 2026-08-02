@@ -102,6 +102,26 @@ CHIP_COSTS = {
     "Mythic": {"G": 4000, "X": 8000, "R": 20000, "B": 40000, "L": 70000},
 }
 
+# Each droid's rarity, which is what picks the row out of CHIP_COSTS. Sourced
+# from the community Droidex listings (droidex.web.app and Insider Gaming),
+# which agree on every droid here except Proto-Roller -- see DATA_NOTES.md.
+# build_data.py fails if a gated droid is missing from this map.
+RARITY = {
+    "Common": ["Mouse", "Pit", "Gonk", "CB", "R3", "R5", "R8",
+               "B1 Battle", "DRK-1 Probe", "ID10"],
+    "Rare": ["BDX Explorer", "ARG", "Senate Hovercam", "BU-4D", "BAL-CORE",
+             "Roll-R", "2BB", "A-LT", "R4", "R9", "B1 Security", "NAV-EX",
+             "Vect-ARM", "HOV-R"],
+    "Epic": ["Groundmech", "LO", "AMP Walker", "Sen-TRI", "Opti-Pod",
+             "Gunrunner", "BB", "R2", "R6", "TRAK-R", "ORB-Walker",
+             "UTIL-TEC", "B1 Heavy", "B2 Super", "B2 Heavy", "Strike-ORB",
+             "HAUL-R", "LNG-Shot"],
+    "Legend": ["Proto-Roller", "Mecha-Droid", "Mono-WLKR", "BB9", "R7",
+               "B2-RP", "Cyclo-GRAV", "Opti-STRK"],
+    "Mythic": ["Snow Mouse", "Loadlifter", "LEP", "RIC-1200", "DRFT-R",
+               "Cyclens", "MO-Trak", "Tri-TEK", "IG", "KX"],
+}
+
 # Cells worth a second look before trusting. The Epic row's Beskar and Galactic
 # costs break the progression every other row follows (roughly 2-3x per tier)
 # with a 12.5x jump, and they land above the Legend row's Rainbow cost. Either
@@ -426,6 +446,11 @@ def build():
         for m in members:
             family_of[slug(m)] = fam
 
+    rarity_of = {}
+    for rar, members in RARITY.items():
+        for m in members:
+            rarity_of[slug(m)] = rar
+
     droids = {}
     for sl, nm in sorted(names.items(), key=lambda kv: kv[1].lower()):
         gates = []
@@ -444,9 +469,14 @@ def build():
             "slug": sl,
             "initials": initials(nm),
             "family": family_of.get(sl, "Utility"),
+            "rarity": rarity_of.get(sl),
             "gates": gates,
             "peak": peak,
         }
+        if sl not in rarity_of:
+            problems.append(
+                f"{nm} has no rarity -- add it to RARITY so chip costs can be shown"
+            )
 
     # Chip table must cover every rarity and every upgradeable tier.
     for rarity in CHIP_RARITIES:

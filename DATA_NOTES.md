@@ -109,9 +109,29 @@ Rainbow cost. That is either a genuine spike in the game or a transcription erro
 off a screenshot, so it could be either. Worth confirming in game before planning an Epic
 Beskar upgrade around it.
 
-Rarity is a property of the droid that this project does not track, so the table is reference
-material rather than something the upgrade planner can compute with. Adding a rarity per droid
-would let the planner cost out a whole path; that's a candidate for M4.
+### Rarity
+
+Each droid's rarity is what picks the row, and it now ships in `RARITY` in `build_data.py`,
+so the upgrade planner costs each jump for you — "not owned → Beskar · 3,540 chips" — instead
+of making you find the row. Upgrades are one tier at a time, so the figure is the sum of every
+step in between, and it inherits the `?` if any step crosses a suspect cell.
+
+Rarity came from the community Droidex listings (droidex.web.app and Insider Gaming's Droidex
+page), which agree on every droid we gate on except one:
+
+| Droid | droidex.web.app | Insider Gaming | Shipped |
+| --- | --- | --- | --- |
+| Proto-Roller | Legendary | Epic | **Legend** |
+
+droidex.web.app lists Proto-Roller's income (972/s) alongside the other Legendaries rather
+than the Epics, which is why it won. It matters: at Epic the Rainbow→Beskar step costs 3,000
+chips, at Legend it costs 7,500. Worth confirming in game.
+
+`build_data.py` fails the build if any gated droid is missing a rarity, so a droid added by a
+patch can't silently lose its chip costs.
+
+Note this is *data* — rarity, income, class — read off public pages. The droid artwork on
+those same sites is not ours to take; see the portraits rule in [SOURCES.md](SOURCES.md).
 
 ---
 

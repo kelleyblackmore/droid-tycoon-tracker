@@ -108,7 +108,9 @@
       nm.style.minWidth = "0";
       nm.innerHTML =
         '<div class="card-name">' + esc(d.name) + "</div>" +
-        '<div class="card-fam">' + esc(d.family) + "</div>";
+        '<div class="card-fam">' + esc(d.family) +
+          (d.rarity ? ' <span class="card-rarity">' + esc(d.rarity) + "</span>" : "") +
+        "</div>";
       top.appendChild(nm);
       card.appendChild(top);
 

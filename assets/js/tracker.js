@@ -342,16 +342,30 @@
       card.className = "up";
       card.appendChild(T.portrait(r.slug, false));
 
+      var cost = T.chipCost(r.slug, r.have, r.want);
+      var meta = "first needed at rebirth " + r.at;
+      if (cost !== null) {
+        meta += " · " + cost.toLocaleString("en-US") + " chips" +
+          (T.chipCostSuspect(r.slug, r.have, r.want) ? "?" : "");
+      }
+
       var body = document.createElement("div");
       body.className = "up-body";
       body.innerHTML =
-        '<div class="up-name">' + esc(d ? d.name : r.slug) + "</div>" +
+        '<div class="up-name">' + esc(d ? d.name : r.slug) +
+          (d && d.rarity ? ' <span class="up-rarity">' + esc(d.rarity) + "</span>" : "") +
+        "</div>" +
         '<div class="up-arrow">' +
           (r.have ? '<b data-tier="' + r.have + '">' + T.tierName(r.have) + "</b>" : "not owned") +
           " → " +
           '<b data-tier="' + r.want + '">' + T.tierName(r.want) + "</b>" +
         "</div>" +
-        '<div class="up-meta">first needed at rebirth ' + r.at + "</div>";
+        '<div class="up-meta">' + meta + "</div>";
+      if (cost !== null && T.chipCostSuspect(r.slug, r.have, r.want)) {
+        body.querySelector(".up-meta").title =
+          "Includes a chip cost that breaks the table's own progression — " +
+          "verify in game. See DATA_NOTES.md.";
+      }
       card.appendChild(body);
       el.upgrades.appendChild(card);
     });

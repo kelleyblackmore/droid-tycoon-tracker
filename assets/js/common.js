@@ -274,6 +274,51 @@
     return wrap;
   }
 
+  /* ---------- upgrade chip costs ----------
+   *
+   * You upgrade one tier at a time, so getting from what you hold to what a
+   * path wants costs the sum of every step in between -- not just the last
+   * one. Returns null when the droid's rarity is unknown, which is the only
+   * honest answer if the cost table can't be applied.
+   */
+
+  function chipCost(slug, fromTier, toTier) {
+    var d = DT.droids[slug];
+    var chips = DT.chips;
+    if (!d || !d.rarity || !chips) return null;
+    var row = chips.costs[d.rarity];
+    if (!row) return null;
+
+    var from = fromTier ? tierIndex(fromTier) : -1;
+    var to = tierIndex(toTier);
+    if (to <= from) return 0;
+
+    /* Start at 1, never 0: Default is where a droid arrives, so there is no
+     * chip cost to reach it. Not owning the droid at all is a credit problem,
+     * not a chip one. */
+    var total = 0;
+    for (var i = Math.max(from + 1, 1); i <= to; i++) {
+      var step = row[DT.tiers[i]];
+      if (step === undefined) return null;
+      total += step;
+    }
+    return total;
+  }
+
+  /* True when any step in that range is flagged as suspect in the source. */
+  function chipCostSuspect(slug, fromTier, toTier) {
+    var d = DT.droids[slug];
+    var chips = DT.chips;
+    if (!d || !d.rarity || !chips || !chips.suspect) return false;
+    var from = fromTier ? tierIndex(fromTier) : -1;
+    var to = tierIndex(toTier);
+    return chips.suspect.some(function (s) {
+      if (s[0] !== d.rarity) return false;
+      var at = tierIndex(s[1]);
+      return at > from && at <= to;
+    });
+  }
+
   /* ---------- confidence flag ---------- */
 
   var FLAG_TEXT = {
@@ -316,6 +361,8 @@
     tierName: tierName,
     credits: credits,
     exact: exact,
+    chipCost: chipCost,
+    chipCostSuspect: chipCostSuspect,
     portrait: portrait,
     portraitPath: portraitPath,
     pips: pips,

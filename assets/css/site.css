@@ -617,6 +617,20 @@ h2 { font-size: 20px; }
   margin-top: 2px;
 }
 
+.up-rarity,
+.card-rarity {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .up-arrow {
   font-family: var(--mono);
   font-size: 12px;
