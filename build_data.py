@@ -89,9 +89,9 @@ CREDITS = [
 # Upgrade chip cost to take a droid *into* each tier, by the droid's rarity.
 # There is no entry for Default -- that is where a droid starts.
 #
-# Transcribed from the v1.23 community chart. Rarity is a property of the droid
-# that this project does not track, so this is a reference table rather than
-# something the upgrade planner can do arithmetic with.
+# Transcribed from the v1.23 community chart. Combined with RARITY below, this
+# is what lets the upgrade planner cost a jump in chips rather than just show
+# the table and make you find your own row.
 CHIP_RARITIES = ["Common", "Rare", "Epic", "Legend", "Mythic"]
 CHIP_TIERS = ["G", "X", "R", "B", "L"]
 CHIP_COSTS = {
@@ -205,17 +205,21 @@ CANON = {
     "loadlifter": "Loadlifter",
 }
 
-# Cosmetic grouping for the catalog. Anything unlisted falls back to "Utility".
-FAMILY = {
-    "Astromech": ["R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9",
-                  "BB", "BB9", "2BB", "CB"],
-    "Battle": ["B1 Battle", "B1 Security", "B1 Heavy", "B2 Super", "B2 Heavy",
-               "B2-RP", "Gunrunner", "Strike-ORB", "AMP Walker", "LNG-Shot",
-               "ORB-Walker", "Sen-TRI", "DRK-1 Probe", "Senate Hovercam"],
-    "Advanced": ["KX", "IG", "LEP", "RIC-1200", "Tri-TEK", "Cyclens",
-                 "MO-Trak", "DRFT-R", "Snow Mouse", "Loadlifter",
-                 "Opti-STRK", "Opti-Pod", "Mecha-Droid", "Mono-WLKR",
-                 "Cyclo-GRAV", "Proto-Roller"],
+# The game's own droid classes, from the community Droidex listings. Used for
+# the catalog filters and to pick each droid's class icon.
+CLASS = {
+    "Worker": ["Mouse", "Pit", "Gonk", "BDX Explorer", "ARG",
+               "Senate Hovercam", "BU-4D", "BAL-CORE", "Roll-R", "Groundmech",
+               "LO", "AMP Walker", "Sen-TRI", "Opti-Pod", "Gunrunner",
+               "Proto-Roller", "Mecha-Droid", "Mono-WLKR", "Snow Mouse",
+               "Loadlifter", "LEP", "RIC-1200"],
+    "Astromech": ["CB", "R3", "R5", "R8", "2BB", "A-LT", "R4", "R9", "BB",
+                  "R2", "R6", "TRAK-R", "ORB-Walker", "UTIL-TEC", "BB9", "R7",
+                  "DRFT-R", "Cyclens", "MO-Trak", "Tri-TEK"],
+    "Battle": ["DRK-1 Probe", "ID10", "B1 Battle", "B1 Security", "NAV-EX",
+               "Vect-ARM", "HOV-R", "B1 Heavy", "B2 Super", "B2 Heavy",
+               "Strike-ORB", "HAUL-R", "LNG-Shot", "B2-RP", "Cyclo-GRAV",
+               "Opti-STRK", "IG", "KX"],
 }
 
 # Per-level sourcing confidence. See DATA_NOTES.md for the reasoning.
@@ -441,10 +445,10 @@ def build():
                     nm = canon(parts[0])
                     names[slug(nm)] = nm
 
-    family_of = {}
-    for fam, members in FAMILY.items():
+    class_of = {}
+    for cls, members in CLASS.items():
         for m in members:
-            family_of[slug(m)] = fam
+            class_of[slug(m)] = cls
 
     rarity_of = {}
     for rar, members in RARITY.items():
@@ -468,7 +472,7 @@ def build():
             "name": nm,
             "slug": sl,
             "initials": initials(nm),
-            "family": family_of.get(sl, "Utility"),
+            "cls": class_of.get(sl),
             "rarity": rarity_of.get(sl),
             "gates": gates,
             "peak": peak,
@@ -476,6 +480,10 @@ def build():
         if sl not in rarity_of:
             problems.append(
                 f"{nm} has no rarity -- add it to RARITY so chip costs can be shown"
+            )
+        if sl not in class_of:
+            problems.append(
+                f"{nm} has no class -- add it to CLASS so it gets a class icon"
             )
 
     # Chip table must cover every rarity and every upgradeable tier.

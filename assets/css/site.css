@@ -337,7 +337,11 @@ h2 { font-size: 20px; }
   display: block;
 }
 
+/* Stand-in for a portrait: the droid's class glyph, tinted by rarity, with
+   its initials over the top. Drawn in the repo, so no third-party art. */
 .badge {
+  --tint: var(--t-D);
+  position: relative;
   width: 52px;
   height: 52px;
   border-radius: 10px;
@@ -348,15 +352,59 @@ h2 { font-size: 20px; }
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.04em;
-  color: var(--ink-2);
+  color: var(--ink);
   background:
-    repeating-linear-gradient(-45deg, #1b2532 0 6px, #17202b 6px 12px);
-  border: 1px solid var(--line);
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--tint) 26%, #141b25),
+      color-mix(in srgb, var(--tint) 8%, #10151d));
+  border: 1px solid color-mix(in srgb, var(--tint) 42%, var(--line));
+  overflow: hidden;
   user-select: none;
 }
 
+/* Older browsers with no color-mix: fall back to the flat panel look. */
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .badge {
+    background: repeating-linear-gradient(-45deg, #1b2532 0 6px, #17202b 6px 12px);
+    border-color: var(--line);
+  }
+}
+
+.badge .cls-icon {
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  color: var(--tint);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.badge .ini {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.badge[data-rarity="Common"] { --tint: #8494a8; }
+.badge[data-rarity="Rare"]   { --tint: #4a9eff; }
+.badge[data-rarity="Epic"]   { --tint: #a855f7; }
+.badge[data-rarity="Legend"] { --tint: #f0a92c; }
+.badge[data-rarity="Mythic"] { --tint: #ff5c5c; }
+
 .badge.lg { width: 76px; height: 76px; font-size: 20px; border-radius: 12px; }
 .portrait.lg { width: 76px; height: 76px; border-radius: 12px; }
+
+/* Class icon used inline, e.g. on a catalog card's meta line. */
+.cls-inline {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  opacity: 0.75;
+}
 
 /* ---------- tier pips ---------- */
 
@@ -753,6 +801,27 @@ h2 { font-size: 20px; }
   color: #17120a;
   font-weight: 600;
 }
+
+/* Divider between the class filters and the rarity filters. */
+.chip-sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 2px 4px;
+}
+
+.chip-rarity[data-rarity] { border-left-width: 3px; }
+.chip-rarity[data-rarity="Common"] { border-left-color: #8494a8; }
+.chip-rarity[data-rarity="Rare"]   { border-left-color: #4a9eff; }
+.chip-rarity[data-rarity="Epic"]   { border-left-color: #a855f7; }
+.chip-rarity[data-rarity="Legend"] { border-left-color: #f0a92c; }
+.chip-rarity[data-rarity="Mythic"] { border-left-color: #ff5c5c; }
+
+.card-rarity[data-rarity="Common"] { color: #8494a8; border-color: #3a4756; }
+.card-rarity[data-rarity="Rare"]   { color: #4a9eff; border-color: #24466e; }
+.card-rarity[data-rarity="Epic"]   { color: #a855f7; border-color: #4a2a6b; }
+.card-rarity[data-rarity="Legend"] { color: #f0a92c; border-color: #5c4515; }
+.card-rarity[data-rarity="Mythic"] { color: #ff5c5c; border-color: #6b2626; }
 
 .grid {
   display: grid;

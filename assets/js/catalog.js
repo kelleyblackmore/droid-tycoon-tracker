@@ -16,13 +16,18 @@
   };
 
   var all = Object.keys(DT.droids).map(function (k) { return DT.droids[k]; });
-  var families = ["All"].concat(
-    all.map(function (d) { return d.family; })
-      .filter(function (f, i, a) { return a.indexOf(f) === i; })
+  var classes = ["All"].concat(
+    all.map(function (d) { return d.cls; })
+      .filter(function (c, i, a) { return c && a.indexOf(c) === i; })
       .sort()
   );
+  var rarities = ["All"].concat(
+    (DT.chips ? DT.chips.rarities : []).filter(function (r) {
+      return all.some(function (d) { return d.rarity === r; });
+    })
+  );
 
-  var filter = { q: "", fam: "All" };
+  var filter = { q: "", cls: "All", rarity: "All" };
 
   /* ---------- portrait coverage ----------
    *
@@ -59,25 +64,43 @@
 
   function renderFams() {
     el.fams.textContent = "";
-    families.forEach(function (f) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = f;
-      b.setAttribute("aria-pressed", filter.fam === f ? "true" : "false");
-      b.addEventListener("click", function () {
-        filter.fam = f;
-        renderFams();
-        renderGrid();
+    group(classes, "cls", el.fams);
+    var sep = document.createElement("span");
+    sep.className = "chip-sep";
+    sep.setAttribute("aria-hidden", "true");
+    el.fams.appendChild(sep);
+    group(rarities, "rarity", el.fams);
+
+    function group(values, key, host) {
+      values.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (key === "rarity" ? " chip-rarity" : "");
+        if (key === "rarity" && v !== "All") b.dataset.rarity = v;
+        if (key === "cls" && v !== "All") b.appendChild(inlineIcon(v));
+        b.appendChild(document.createTextNode(v));
+        b.setAttribute("aria-pressed", filter[key] === v ? "true" : "false");
+        b.addEventListener("click", function () {
+          filter[key] = v;
+          renderFams();
+          renderGrid();
+        });
+        host.appendChild(b);
       });
-      el.fams.appendChild(b);
-    });
+    }
+
+    function inlineIcon(cls) {
+      var svg = T.classIcon(cls);
+      svg.setAttribute("class", "cls-icon cls-inline");
+      return svg;
+    }
   }
 
   /* ---------- grid ---------- */
 
   function matches(d) {
-    if (filter.fam !== "All" && d.family !== filter.fam) return false;
+    if (filter.cls !== "All" && d.cls !== filter.cls) return false;
+    if (filter.rarity !== "All" && d.rarity !== filter.rarity) return false;
     if (!filter.q) return true;
     return d.name.toLowerCase().indexOf(filter.q) !== -1 ||
            d.slug.indexOf(filter.q) !== -1;
@@ -106,11 +129,24 @@
 
       var nm = document.createElement("div");
       nm.style.minWidth = "0";
-      nm.innerHTML =
-        '<div class="card-name">' + esc(d.name) + "</div>" +
-        '<div class="card-fam">' + esc(d.family) +
-          (d.rarity ? ' <span class="card-rarity">' + esc(d.rarity) + "</span>" : "") +
-        "</div>";
+      nm.innerHTML = '<div class="card-name">' + esc(d.name) + "</div>";
+      var meta = document.createElement("div");
+      meta.className = "card-fam";
+      if (d.cls) {
+        var ic = T.classIcon(d.cls);
+        ic.setAttribute("class", "cls-icon cls-inline");
+        meta.appendChild(ic);
+        meta.appendChild(document.createTextNode(d.cls));
+      }
+      if (d.rarity) {
+        var rr = document.createElement("span");
+        rr.className = "card-rarity";
+        rr.dataset.rarity = d.rarity;
+        rr.textContent = d.rarity;
+        meta.appendChild(document.createTextNode(" "));
+        meta.appendChild(rr);
+      }
+      nm.appendChild(meta);
       top.appendChild(nm);
       card.appendChild(top);
 

@@ -2212,7 +2212,7 @@ window.DT = {
    "name": "2BB",
    "slug": "2bb",
    "initials": "2BB",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Rare",
    "gates": [
     {
@@ -2272,7 +2272,7 @@ window.DT = {
    "name": "A-LT",
    "slug": "a-lt",
    "initials": "AL",
-   "family": "Utility",
+   "cls": "Astromech",
    "rarity": "Rare",
    "gates": [
     {
@@ -2294,7 +2294,7 @@ window.DT = {
    "name": "AMP Walker",
    "slug": "amp-walker",
    "initials": "AW",
-   "family": "Battle",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -2339,7 +2339,7 @@ window.DT = {
    "name": "ARG",
    "slug": "arg",
    "initials": "ARG",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -2361,7 +2361,7 @@ window.DT = {
    "name": "B1 Battle",
    "slug": "b1-battle",
    "initials": "BB",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Common",
    "gates": [
     {
@@ -2394,7 +2394,7 @@ window.DT = {
    "name": "B1 Heavy",
    "slug": "b1-heavy",
    "initials": "BH",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -2416,7 +2416,7 @@ window.DT = {
    "name": "B1 Security",
    "slug": "b1-security",
    "initials": "BS",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Rare",
    "gates": [
     {
@@ -2460,7 +2460,7 @@ window.DT = {
    "name": "B2 Heavy",
    "slug": "b2-heavy",
    "initials": "BH",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -2504,7 +2504,7 @@ window.DT = {
    "name": "B2 Super",
    "slug": "b2-super",
    "initials": "BS",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -2568,7 +2568,7 @@ window.DT = {
    "name": "B2-RP",
    "slug": "b2-rp",
    "initials": "BR",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Legend",
    "gates": [
     {
@@ -2683,7 +2683,7 @@ window.DT = {
    "name": "BAL-CORE",
    "slug": "bal-core",
    "initials": "BC",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -2733,7 +2733,7 @@ window.DT = {
    "name": "BB",
    "slug": "bb",
    "initials": "BB",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -2755,7 +2755,7 @@ window.DT = {
    "name": "BB9",
    "slug": "bb9",
    "initials": "BB9",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Legend",
    "gates": [
     {
@@ -2835,7 +2835,7 @@ window.DT = {
    "name": "BDX Explorer",
    "slug": "bdx-explorer",
    "initials": "BE",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -2885,7 +2885,7 @@ window.DT = {
    "name": "BU-4D",
    "slug": "bu-4d",
    "initials": "B4",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -2912,7 +2912,7 @@ window.DT = {
    "name": "CB",
    "slug": "cb",
    "initials": "CB",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Common",
    "gates": [
     {
@@ -2929,7 +2929,7 @@ window.DT = {
    "name": "Cyclens",
    "slug": "cyclens",
    "initials": "CYC",
-   "family": "Advanced",
+   "cls": "Astromech",
    "rarity": "Mythic",
    "gates": [
     {
@@ -2952,7 +2952,7 @@ window.DT = {
    "name": "Cyclo-GRAV",
    "slug": "cyclo-grav",
    "initials": "CG",
-   "family": "Advanced",
+   "cls": "Battle",
    "rarity": "Legend",
    "gates": [
     {
@@ -3022,7 +3022,7 @@ window.DT = {
    "name": "DRFT-R",
    "slug": "drft-r",
    "initials": "DR",
-   "family": "Advanced",
+   "cls": "Astromech",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3062,7 +3062,7 @@ window.DT = {
    "name": "DRK-1 Probe",
    "slug": "drk-1-probe",
    "initials": "D1P",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Common",
    "gates": [
     {
@@ -3085,7 +3085,7 @@ window.DT = {
    "name": "Gonk",
    "slug": "gonk",
    "initials": "GON",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Common",
    "gates": [
     {
@@ -3108,7 +3108,7 @@ window.DT = {
    "name": "Groundmech",
    "slug": "groundmech",
    "initials": "GRO",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -3172,7 +3172,7 @@ window.DT = {
    "name": "Gunrunner",
    "slug": "gunrunner",
    "initials": "GUN",
-   "family": "Battle",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -3206,7 +3206,7 @@ window.DT = {
    "name": "HAUL-R",
    "slug": "haul-r",
    "initials": "HR",
-   "family": "Utility",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -3235,7 +3235,7 @@ window.DT = {
    "name": "HOV-R",
    "slug": "hov-r",
    "initials": "HR",
-   "family": "Utility",
+   "cls": "Battle",
    "rarity": "Rare",
    "gates": [
     {
@@ -3257,7 +3257,7 @@ window.DT = {
    "name": "ID10",
    "slug": "id10",
    "initials": "ID1",
-   "family": "Utility",
+   "cls": "Battle",
    "rarity": "Common",
    "gates": [
     {
@@ -3280,7 +3280,7 @@ window.DT = {
    "name": "IG",
    "slug": "ig",
    "initials": "IG",
-   "family": "Advanced",
+   "cls": "Battle",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3314,7 +3314,7 @@ window.DT = {
    "name": "KX",
    "slug": "kx",
    "initials": "KX",
-   "family": "Advanced",
+   "cls": "Battle",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3342,7 +3342,7 @@ window.DT = {
    "name": "LEP",
    "slug": "lep",
    "initials": "LEP",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3371,7 +3371,7 @@ window.DT = {
    "name": "LNG-Shot",
    "slug": "lng-shot",
    "initials": "LS",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -3388,7 +3388,7 @@ window.DT = {
    "name": "LO",
    "slug": "lo",
    "initials": "LO",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -3416,7 +3416,7 @@ window.DT = {
    "name": "Loadlifter",
    "slug": "loadlifter",
    "initials": "LOA",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3456,7 +3456,7 @@ window.DT = {
    "name": "Mecha-Droid",
    "slug": "mecha-droid",
    "initials": "MD",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Legend",
    "gates": [
     {
@@ -3551,7 +3551,7 @@ window.DT = {
    "name": "MO-Trak",
    "slug": "mo-trak",
    "initials": "MT",
-   "family": "Advanced",
+   "cls": "Astromech",
    "rarity": "Mythic",
    "gates": [
     {
@@ -3596,7 +3596,7 @@ window.DT = {
    "name": "Mono-WLKR",
    "slug": "mono-wlkr",
    "initials": "MW",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Legend",
    "gates": [
     {
@@ -3681,7 +3681,7 @@ window.DT = {
    "name": "Mouse",
    "slug": "mouse",
    "initials": "MOU",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Common",
    "gates": [
     {
@@ -3704,7 +3704,7 @@ window.DT = {
    "name": "NAV-EX",
    "slug": "nav-ex",
    "initials": "NE",
-   "family": "Utility",
+   "cls": "Battle",
    "rarity": "Rare",
    "gates": [
     {
@@ -3731,7 +3731,7 @@ window.DT = {
    "name": "Opti-Pod",
    "slug": "opti-pod",
    "initials": "OP",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -3759,7 +3759,7 @@ window.DT = {
    "name": "Opti-STRK",
    "slug": "opti-strk",
    "initials": "OS",
-   "family": "Advanced",
+   "cls": "Battle",
    "rarity": "Legend",
    "gates": [
     {
@@ -3824,7 +3824,7 @@ window.DT = {
    "name": "ORB-Walker",
    "slug": "orb-walker",
    "initials": "OW",
-   "family": "Battle",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -3852,7 +3852,7 @@ window.DT = {
    "name": "Pit",
    "slug": "pit",
    "initials": "PIT",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Common",
    "gates": [
     {
@@ -3881,7 +3881,7 @@ window.DT = {
    "name": "Proto-Roller",
    "slug": "proto-roller",
    "initials": "PR",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Legend",
    "gates": [
     {
@@ -3971,7 +3971,7 @@ window.DT = {
    "name": "R2",
    "slug": "r2",
    "initials": "R2",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -4004,7 +4004,7 @@ window.DT = {
    "name": "R3",
    "slug": "r3",
    "initials": "R3",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Common",
    "gates": [
     {
@@ -4047,7 +4047,7 @@ window.DT = {
    "name": "R4",
    "slug": "r4",
    "initials": "R4",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Rare",
    "gates": [
     {
@@ -4106,7 +4106,7 @@ window.DT = {
    "name": "R5",
    "slug": "r5",
    "initials": "R5",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Common",
    "gates": [
     {
@@ -4149,7 +4149,7 @@ window.DT = {
    "name": "R6",
    "slug": "r6",
    "initials": "R6",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -4172,7 +4172,7 @@ window.DT = {
    "name": "R7",
    "slug": "r7",
    "initials": "R7",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Legend",
    "gates": [
     {
@@ -4257,7 +4257,7 @@ window.DT = {
    "name": "R8",
    "slug": "r8",
    "initials": "R8",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Common",
    "gates": [
     {
@@ -4290,7 +4290,7 @@ window.DT = {
    "name": "R9",
    "slug": "r9",
    "initials": "R9",
-   "family": "Astromech",
+   "cls": "Astromech",
    "rarity": "Rare",
    "gates": [
     {
@@ -4334,7 +4334,7 @@ window.DT = {
    "name": "RIC-1200",
    "slug": "ric-1200",
    "initials": "R1",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Mythic",
    "gates": [
     {
@@ -4374,7 +4374,7 @@ window.DT = {
    "name": "Roll-R",
    "slug": "roll-r",
    "initials": "RR",
-   "family": "Utility",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -4396,7 +4396,7 @@ window.DT = {
    "name": "Sen-TRI",
    "slug": "sen-tri",
    "initials": "ST",
-   "family": "Battle",
+   "cls": "Worker",
    "rarity": "Epic",
    "gates": [
     {
@@ -4413,7 +4413,7 @@ window.DT = {
    "name": "Senate Hovercam",
    "slug": "senate-hovercam",
    "initials": "SH",
-   "family": "Battle",
+   "cls": "Worker",
    "rarity": "Rare",
    "gates": [
     {
@@ -4462,7 +4462,7 @@ window.DT = {
    "name": "Snow Mouse",
    "slug": "snow-mouse",
    "initials": "SM",
-   "family": "Advanced",
+   "cls": "Worker",
    "rarity": "Mythic",
    "gates": [
     {
@@ -4497,7 +4497,7 @@ window.DT = {
    "name": "Strike-ORB",
    "slug": "strike-orb",
    "initials": "SO",
-   "family": "Battle",
+   "cls": "Battle",
    "rarity": "Epic",
    "gates": [
     {
@@ -4547,7 +4547,7 @@ window.DT = {
    "name": "TRAK-R",
    "slug": "trak-r",
    "initials": "TR",
-   "family": "Utility",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -4591,7 +4591,7 @@ window.DT = {
    "name": "Tri-TEK",
    "slug": "tri-tek",
    "initials": "TT",
-   "family": "Advanced",
+   "cls": "Astromech",
    "rarity": "Mythic",
    "gates": [
     {
@@ -4626,7 +4626,7 @@ window.DT = {
    "name": "UTIL-TEC",
    "slug": "util-tec",
    "initials": "UT",
-   "family": "Utility",
+   "cls": "Astromech",
    "rarity": "Epic",
    "gates": [
     {
@@ -4671,7 +4671,7 @@ window.DT = {
    "name": "Vect-ARM",
    "slug": "vect-arm",
    "initials": "VA",
-   "family": "Utility",
+   "cls": "Battle",
    "rarity": "Rare",
    "gates": [
     {

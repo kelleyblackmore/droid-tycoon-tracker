@@ -82,4 +82,8 @@ would fix that faster than either site coming back. See [DATA_NOTES.md](DATA_NOT
 2. Two independent sources before a level is marked `confirmed`. Guides that cite the same
    community spreadsheet, or two pages from the same publisher, count as one.
 3. Record disagreements rather than resolving them silently — they go in DATA_NOTES.md.
-4. No game art, no wiki images. Own screenshots only.
+4. No game art, no wiki images. Own screenshots only. That includes assets rehosted by other
+   fan sites and trackers — those are extracted game files, so taking them is the same problem
+   with an extra owner attached. Facts from those sites (rarity, class, income, requirements)
+   are fine; their images are not. The class glyphs on the badges are drawn in this repo for
+   exactly this reason.

@@ -206,14 +206,56 @@
     return "assets/droids/" + slug + EXT;
   }
 
+  /* ---------- class icons ----------
+   *
+   * Drawn here rather than sourced, so there is no third-party art in the
+   * repo. One glyph per droid class: a spanner for Worker, a ringed planet
+   * for Astromech, a blaster for Battle. They sit behind the initials on the
+   * badge, which gives all 60 droids something to tell them apart while the
+   * portrait folder is still empty.
+   */
+
+  var CLASS_ICONS = {
+    Worker:
+      '<path d="M18.1 5.6a5 5 0 0 0-6.6 6.2L3.4 19.9 5.6 22l8.1-8.1a5 5 0 0 0 6.2-6.6l-2.9 2.9-2.3-.6-.6-2.3 2.9-2.9z"/>',
+    Astromech:
+      '<circle cx="12" cy="12" r="5.4"/>' +
+      '<ellipse cx="12" cy="12" rx="10.6" ry="3.7" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" transform="rotate(-24 12 12)"/>',
+    Battle:
+      '<path d="M2.5 8.2h12.8v2.6h-2.4l-1.2 2.1H9.6v3.1H7.1v-3.1H5.4a2.9 2.9 0 0 1-2.9-2.9V8.2z"/>' +
+      '<path d="M17.1 7.1 22 9.5l-4.9 2.4V7.1z"/>'
+  };
+
+  function classIcon(cls) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "cls-icon");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = CLASS_ICONS[cls] || "";
+    return svg;
+  }
+
   function portrait(slug, big) {
     var d = DT.droids[slug];
     var cls = big ? " lg" : "";
     var badge = document.createElement("div");
     badge.className = "badge" + cls;
-    badge.textContent = d ? d.initials : "?";
     badge.setAttribute("aria-hidden", "true");
-    if (!d) return badge;
+    if (!d) {
+      badge.textContent = "?";
+      return badge;
+    }
+    if (d.rarity) badge.dataset.rarity = d.rarity;
+    if (d.cls) {
+      badge.dataset.cls = d.cls;
+      badge.appendChild(classIcon(d.cls));
+    }
+    var ini = document.createElement("span");
+    ini.className = "ini";
+    ini.textContent = d.initials;
+    badge.appendChild(ini);
 
     var img = document.createElement("img");
     img.className = "portrait" + cls;
@@ -365,6 +407,7 @@
     chipCostSuspect: chipCostSuspect,
     portrait: portrait,
     portraitPath: portraitPath,
+    classIcon: classIcon,
     pips: pips,
     flag: flag
   };

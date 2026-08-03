@@ -18,7 +18,7 @@ Two pages:
 - **`index.html`** — the tracker. Pick your path, mark droids as owned, log rebirths, and see
   the upgrades worth chasing next.
 - **`catalog.html`** — every droid used as a gate, with the path, level and variant each one is
-  asked for. You can mark ownership from here too.
+  asked for. Filter by class or rarity, and mark ownership from here too.
 
 The tracker page also carries the upgrade chip cost table (chips to take one droid into each
 variant, by the droid's rarity).
@@ -48,8 +48,10 @@ no network. The folder is gitignored — it's a build output, not part of the de
 
 ## Adding droid pictures
 
-Portraits are optional. Until an image exists, each droid shows a stencil badge with its
-initials; the moment a file appears, it takes over.
+Portraits are optional. Until an image exists, each droid shows a badge built from its class
+glyph — a spanner for Worker, a ringed planet for Astromech, a blaster for Battle — tinted by
+its rarity, with its initials over the top. Those glyphs are drawn in `common.js`, so there is
+no third-party art anywhere in this repo. The moment a real file appears, it takes over.
 
 Drop square images (256×256 or so) into `assets/droids/` named after the droid's slug:
 
